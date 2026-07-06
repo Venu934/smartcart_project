@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Delivery Address</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+        }
+
+        .container {
+            width: 500px;
+            margin: 50px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px lightgray;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            margin-bottom: 15px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: green;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background: darkgreen;
+        }
+
+        .flash-message {
+            color: green;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h2>Delivery Address</h2>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <p class="flash-message">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <form method="POST">
+
+        <label>Full Name</label>
+        <input
+            type="text"
+            name="full_name"
+            value="{{ address.full_name if address else '' }}"
+            required
+        >
+
+        <label>Mobile Number</label>
+        <input
+            type="text"
+            name="mobile"
+            value="{{ address.mobile if address else '' }}"
+            required
+        >
+
+        <label>House No / Flat No</label>
+        <input
+            type="text"
+            name="house_no"
+            value="{{ address.house_no if address else '' }}"
+            required
+        >
+
+        <label>Street / Area</label>
+        <textarea
+            name="street"
+            rows="3"
+            required
+        >{{ address.street if address else '' }}</textarea>
+
+        <label>City</label>
+        <input
+            type="text"
+            name="city"
+            value="{{ address.city if address else '' }}"
+            required
+        >
+
+        <label>State</label>
+        <input
+            type="text"
+            name="state"
+            value="{{ address.state if address else '' }}"
+            required
+        >
+
+        <label>Pincode</label>
+        <input
+            type="text"
+            name="pincode"
+            value="{{ address.pincode if address else '' }}"
+            required
+        >
+
+        <button type="submit">
+            Continue to Checkout
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Dashboard</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 80px;
+            background-color: #f4f4f4;
+        }
+
+        .container {
+            width: 400px;
+            margin: auto;
+            padding: 30px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px lightgray;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 20px;
+            margin: 10px;
+            background-color: #007bff;
+            color: white;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        .btn:hover {
+            background-color: #0056b3;
+        }
+
+        .logout-btn {
+            background-color: #dc3545;
+        }
+
+        .logout-btn:hover {
+            background-color: #b02a37;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Welcome, {{ user_name }} 🎉</h1>
+
+    <p>You are successfully logged in.</p>
+
+    <!-- Browse Products Anchor Tag -->
+    <a href="{{ url_for('user_products') }}" class="btn">
+        Browse Products
+    </a>
+
+    <!-- Logout Anchor Tag -->
+    <a href="{{ url_for('user_logout') }}" class="btn logout-btn">
+        Logout
+    </a>
+    <br><br>
+    <a href="/user/cart">
+    <button>🛒 View Cart</button>
+</a>
+
+</div>
+
+</body>
+</html>
