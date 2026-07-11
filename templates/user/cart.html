@@ -1,148 +1,347 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Your Cart</title>
+{% extends "base.html" %}
 
-    <style>
-        table {
-            border-collapse: collapse;
-        }
+{% block content %}
 
-        th, td {
-            text-align: center;
-        }
+<style>
 
-        .btn {
-            padding: 10px 20px;
-            border: none;
-            color: white;
-            cursor: pointer;
-            border-radius: 5px;
-            text-decoration: none;
-        }
+.cart-container{
+    width:95%;
+    max-width:1300px;
+    margin:40px auto;
+}
 
-        .checkout-btn {
-            background-color: green;
-        }
+.cart-title{
+    text-align:center;
+    color:#2c3e50;
+    font-size:36px;
+    margin-bottom:30px;
+}
 
-        .shop-btn {
-            background-color: #007bff;
-        }
-    </style>
-</head>
-<body>
+/* Flash Message */
 
-<h2>Your Cart</h2>
+.flash{
+    text-align:center;
+    color:red;
+    font-weight:bold;
+    margin-bottom:20px;
+}
 
-<!-- Flash Messages -->
+/* Empty Cart */
+
+.empty-cart{
+    background:#fff;
+    padding:40px;
+    border-radius:10px;
+    text-align:center;
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+}
+
+.empty-cart p{
+    font-size:22px;
+    margin-bottom:20px;
+}
+
+/* Table */
+
+.table-wrapper{
+    overflow-x:auto;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    background:white;
+    box-shadow:0 5px 15px rgba(0,0,0,.12);
+}
+
+th{
+    background:#2c3e50;
+    color:white;
+    padding:15px;
+}
+
+td{
+    padding:15px;
+    text-align:center;
+    border-bottom:1px solid #ddd;
+}
+
+td img{
+    width:90px;
+    height:80px;
+    object-fit:contain;
+}
+
+.quantity a{
+    text-decoration:none;
+    font-size:22px;
+    font-weight:bold;
+    color:#3498db;
+    margin:0 8px;
+}
+
+.quantity a:hover{
+    color:#21618c;
+}
+
+.remove-btn{
+    color:red;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+.remove-btn:hover{
+    text-decoration:underline;
+}
+
+/* Total */
+
+.total-section{
+    margin-top:30px;
+    text-align:right;
+}
+
+.total-section h2{
+    color:#27ae60;
+    margin-bottom:20px;
+}
+
+/* Buttons */
+
+.button-group{
+    display:flex;
+    justify-content:flex-end;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+.btn{
+    padding:12px 25px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    color:white;
+    font-size:16px;
+    text-decoration:none;
+    transition:.3s;
+}
+
+.checkout-btn{
+    background:#27ae60;
+}
+
+.checkout-btn:hover{
+    background:#1e8449;
+}
+
+.shop-btn{
+    background:#3498db;
+}
+
+.shop-btn:hover{
+    background:#2980b9;
+}
+
+/* Tablet */
+
+@media(max-width:768px){
+
+.cart-title{
+    font-size:28px;
+}
+
+th,
+td{
+    padding:10px;
+    font-size:14px;
+}
+
+td img{
+    width:70px;
+    height:60px;
+}
+
+.total-section{
+    text-align:center;
+}
+
+.button-group{
+    justify-content:center;
+}
+
+}
+
+/* Mobile */
+
+@media(max-width:480px){
+
+.cart-container{
+    width:100%;
+    padding:10px;
+}
+
+.cart-title{
+    font-size:24px;
+}
+
+th,
+td{
+    font-size:12px;
+    padding:8px;
+}
+
+td img{
+    width:60px;
+    height:50px;
+}
+
+.quantity a{
+    font-size:18px;
+}
+
+.btn{
+    width:100%;
+    text-align:center;
+}
+
+.button-group{
+    flex-direction:column;
+}
+
+}
+
+</style>
+
+<div class="cart-container">
+
+<h1 class="cart-title">🛒 Your Shopping Cart</h1>
+
 {% with messages = get_flashed_messages(with_categories=true) %}
     {% for category, message in messages %}
-        <p style="color:red;">{{ message }}</p>
+        <p class="flash">{{ message }}</p>
     {% endfor %}
 {% endwith %}
 
 {% if not cart %}
 
+<div class="empty-cart">
+
     <p>Your cart is empty.</p>
 
-    <a href="/user/products">
-        <button class="btn shop-btn">
-            Shop Now
-        </button>
+    <a href="{{ url_for('user_products') }}" class="btn shop-btn">
+        Continue Shopping
     </a>
+
+</div>
 
 {% else %}
 
 <form method="POST" action="/user/cart">
 
-<table border="1" cellpadding="10">
+<div class="table-wrapper">
 
-    <tr>
-        <th>Select</th>
-        <th>Image</th>
-        <th>Name</th>
-        <th>Price</th>
-        <th>Quantity</th>
-        <th>Total</th>
-        <th>Action</th>
-    </tr>
+<table>
 
-    {% for pid, item in cart.items() %}
-    <tr>
+<tr>
+    <th>Select</th>
+    <th>Image</th>
+    <th>Name</th>
+    <th>Price</th>
+    <th>Quantity</th>
+    <th>Total</th>
+    <th>Action</th>
+</tr>
 
-        <td>
-            <input
-                type="checkbox"
-                name="selected_items"
-                value="{{ pid }}"
-                {% if pid in selected_items %}checked{% endif %}
-                onchange="this.form.submit()"
-            >
-        </td>
+{% for pid, item in cart.items() %}
 
-        <td>
-            <img
-                src="/static/uploads/product_images/{{ item.image }}"
-                width="80"
-            >
-        </td>
+<tr>
 
-        <td>{{ item.name }}</td>
+<td>
 
-        <td>₹{{ item.price }}</td>
+<input
+type="checkbox"
+name="selected_items"
+value="{{ pid }}"
+{% if pid in selected_items %}checked{% endif %}
+onchange="this.form.submit()">
 
-        <td>
-            <a href="/user/cart/decrease/{{ pid }}">➖</a>
+</td>
 
-            {{ item.quantity }}
+<td>
 
-            <a href="/user/cart/increase/{{ pid }}">➕</a>
-        </td>
+<img src="/static/uploads/product_images/{{ item.image }}">
 
-        <td>
-            ₹{{ item.price * item.quantity }}
-        </td>
+</td>
 
-        <td>
-            <a
-                href="/user/cart/remove/{{ pid }}"
-                onclick="return confirm('Remove this item from cart?')"
-            >
-                Remove
-            </a>
-        </td>
+<td>{{ item.name }}</td>
 
-    </tr>
-    {% endfor %}
+<td>₹{{ item.price }}</td>
+
+<td class="quantity">
+
+<a href="/user/cart/decrease/{{ pid }}">➖</a>
+
+{{ item.quantity }}
+
+<a href="/user/cart/increase/{{ pid }}">➕</a>
+
+</td>
+
+<td>
+
+₹{{ item.price * item.quantity }}
+
+</td>
+
+<td>
+
+<a
+href="/user/cart/remove/{{ pid }}"
+class="remove-btn"
+onclick="return confirm('Remove this item from cart?')">
+
+Remove
+
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
 
 </table>
 
+</div>
+
 </form>
 
-<br>
+<div class="total-section">
 
-<!-- Selected Items Total -->
-<h3>Selected Items Total: ₹{{ grand_total }}</h3>
+<h2>
+Selected Items Total : ₹{{ grand_total }}
+</h2>
 
-<br>
+<div class="button-group">
 
-<!-- Proceed to Address Page -->
-<a href="{{ url_for('cart_address') }}">
-    <button type="button" class="btn checkout-btn">
-        Proceed to Checkout
-    </button>
+<a href="{{ url_for('cart_address') }}" class="btn checkout-btn">
+
+Proceed to Checkout
+
 </a>
 
-<br><br>
+<a href="{{ url_for('user_products') }}" class="btn shop-btn">
 
-<!-- Continue Shopping -->
-<a href="/user/products">
-    <button type="button" class="btn shop-btn">
-        Continue Shopping
-    </button>
+Continue Shopping
+
 </a>
+
+</div>
+
+</div>
 
 {% endif %}
 
-</body>
-</html>
+</div>
+
+{% endblock %}

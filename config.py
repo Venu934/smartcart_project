@@ -1,10 +1,10 @@
 SECRET_KEY = "your_secret_key"
 
 # MySQL Database
-DB_HOST = "localhost"
-DB_USER = "root"
-DB_PASSWORD = "Venu1234@"
-DB_NAME = "smartcart_db"
+# DB_HOST = "localhost"
+# DB_USER = "root"
+# DB_PASSWORD = "Venu1234@"
+# DB_NAME = "smartcart_db"
 
 # Email SMTP Settings
 MAIL_SERVER = 'smtp.gmail.com'

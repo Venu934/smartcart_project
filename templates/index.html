@@ -1,11 +1,47 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>SmartCart - Home</title>
-</head>
-<body>
-    <h1>Welcome to SmartCart</h1>
-    <p>Flask project setup successful!</p>
-</body>
-</html>
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="cards">
+
+    <!-- Admin Card -->
+    <div class="card">
+
+        <h2>Admin Portal</h2>
+
+        <p>
+            Manage products, orders, customers and monitor your SmartCart store.
+        </p>
+
+        <a href="{{ url_for('admin_signup') }}" class="btn">
+            Admin Register
+        </a>
+
+        <a href="{{ url_for('admin_login') }}" class="btn">
+            Admin Login
+        </a>
+
+    </div>
+
+    <!-- User Card -->
+    <div class="card">
+
+        <h2>User Portal</h2>
+
+        <p>
+            Browse products, add items to your cart, place orders and shop easily.
+        </p>
+
+        <a href="{{ url_for('user_signup') }}" class="btn">
+            User Register
+        </a>
+
+        <a href="{{ url_for('user_login') }}" class="btn">
+            User Login
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

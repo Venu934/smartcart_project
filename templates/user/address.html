@@ -1,135 +1,304 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Delivery Address</title>
+{% extends "base.html" %}
 
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f4f4f4;
-        }
+{% block content %}
 
-        .container {
-            width: 500px;
-            margin: 50px auto;
-            background: white;
-            padding: 25px;
-            border-radius: 10px;
-            box-shadow: 0px 0px 10px lightgray;
-        }
+<style>
 
-        h2 {
-            text-align: center;
-            margin-bottom: 20px;
-        }
+.address-section{
+    width:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:50px 20px;
+}
 
-        input, textarea {
-            width: 100%;
-            padding: 10px;
-            margin-top: 5px;
-            margin-bottom: 15px;
-            box-sizing: border-box;
-        }
+.address-card{
+    width:100%;
+    max-width:650px;
+    background:#ffffff;
+    border-radius:15px;
+    box-shadow:0 10px 25px rgba(0,0,0,.12);
+    padding:40px;
+}
 
-        button {
-            width: 100%;
-            padding: 12px;
-            background: green;
-            color: white;
-            border: none;
-            cursor: pointer;
-            font-size: 16px;
-            border-radius: 5px;
-        }
+.address-card h2{
+    text-align:center;
+    color:#2c3e50;
+    margin-bottom:10px;
+    font-size:32px;
+}
 
-        button:hover {
-            background: darkgreen;
-        }
+.address-card p{
+    text-align:center;
+    color:#777;
+    margin-bottom:30px;
+}
 
-        .flash-message {
-            color: green;
-            text-align: center;
-            margin-bottom: 15px;
-        }
-    </style>
-</head>
-<body>
+.flash{
+    background:#d4edda;
+    color:#155724;
+    border:1px solid #c3e6cb;
+    padding:12px;
+    border-radius:8px;
+    margin-bottom:20px;
+    text-align:center;
+}
 
-<div class="container">
+.form-group{
+    margin-bottom:18px;
+}
 
-    <h2>Delivery Address</h2>
+.form-group label{
+    display:block;
+    font-weight:bold;
+    margin-bottom:8px;
+    color:#444;
+}
 
-    <!-- Flash Messages -->
-    {% with messages = get_flashed_messages(with_categories=true) %}
-        {% for category, message in messages %}
-            <p class="flash-message">{{ message }}</p>
-        {% endfor %}
-    {% endwith %}
+.form-group input,
+.form-group textarea{
+    width:100%;
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:8px;
+    font-size:16px;
+    transition:.3s;
+}
 
-    <form method="POST">
+.form-group input:focus,
+.form-group textarea:focus{
+    outline:none;
+    border-color:#3498db;
+    box-shadow:0 0 8px rgba(52,152,219,.3);
+}
 
-        <label>Full Name</label>
-        <input
-            type="text"
-            name="full_name"
-            value="{{ address.full_name if address else '' }}"
-            required
-        >
+.form-row{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+}
 
-        <label>Mobile Number</label>
-        <input
-            type="text"
-            name="mobile"
-            value="{{ address.mobile if address else '' }}"
-            required
-        >
+.checkout-btn{
+    width:100%;
+    margin-top:20px;
+    padding:15px;
+    border:none;
+    border-radius:8px;
+    background:#27ae60;
+    color:white;
+    font-size:18px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.3s;
+}
 
-        <label>House No / Flat No</label>
-        <input
-            type="text"
-            name="house_no"
-            value="{{ address.house_no if address else '' }}"
-            required
-        >
+.checkout-btn:hover{
+    background:#1e8449;
+    transform:translateY(-2px);
+}
 
-        <label>Street / Area</label>
-        <textarea
-            name="street"
-            rows="3"
-            required
-        >{{ address.street if address else '' }}</textarea>
+.back-btn{
+    display:block;
+    width:100%;
+    margin-top:15px;
+    padding:14px;
+    text-align:center;
+    text-decoration:none;
+    background:#3498db;
+    color:white;
+    border-radius:8px;
+    font-size:17px;
+    transition:.3s;
+}
 
-        <label>City</label>
-        <input
-            type="text"
-            name="city"
-            value="{{ address.city if address else '' }}"
-            required
-        >
+.back-btn:hover{
+    background:#2980b9;
+}
 
-        <label>State</label>
-        <input
-            type="text"
-            name="state"
-            value="{{ address.state if address else '' }}"
-            required
-        >
+/* Tablet */
 
-        <label>Pincode</label>
-        <input
-            type="text"
-            name="pincode"
-            value="{{ address.pincode if address else '' }}"
-            required
-        >
+@media(max-width:768px){
 
-        <button type="submit">
-            Continue to Checkout
-        </button>
+.address-card{
+    padding:30px;
+}
 
-    </form>
+.address-card h2{
+    font-size:28px;
+}
+
+.form-row{
+    grid-template-columns:1fr;
+}
+
+}
+
+/* Mobile */
+
+@media(max-width:480px){
+
+.address-section{
+    padding:20px 12px;
+}
+
+.address-card{
+    padding:20px;
+}
+
+.address-card h2{
+    font-size:24px;
+}
+
+.form-group input,
+.form-group textarea{
+    padding:10px;
+    font-size:15px;
+}
+
+.checkout-btn,
+.back-btn{
+    font-size:16px;
+    padding:12px;
+}
+
+}
+
+</style>
+
+<div class="address-section">
+
+<div class="address-card">
+
+<h2>📍 Delivery Address</h2>
+
+<p>Please provide your delivery details.</p>
+
+<!-- Flash Messages -->
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% for category, message in messages %}
+<div class="flash">
+{{ message }}
+</div>
+{% endfor %}
+{% endwith %}
+
+<form method="POST">
+
+<div class="form-group">
+
+<label>Full Name</label>
+
+<input
+type="text"
+name="full_name"
+value="{{ address.full_name if address else '' }}"
+placeholder="Enter your full name"
+required>
 
 </div>
 
-</body>
-</html>
+<div class="form-row">
+
+<div class="form-group">
+
+<label>Mobile Number</label>
+
+<input
+type="text"
+name="mobile"
+value="{{ address.mobile if address else '' }}"
+placeholder="Enter mobile number"
+required>
+
+</div>
+
+<div class="form-group">
+
+<label>Pincode</label>
+
+<input
+type="text"
+name="pincode"
+value="{{ address.pincode if address else '' }}"
+placeholder="Pincode"
+required>
+
+</div>
+
+</div>
+
+<div class="form-group">
+
+<label>House No / Flat No</label>
+
+<input
+type="text"
+name="house_no"
+value="{{ address.house_no if address else '' }}"
+placeholder="Flat No, House No"
+required>
+
+</div>
+
+<div class="form-group">
+
+<label>Street / Area</label>
+
+<textarea
+name="street"
+rows="3"
+placeholder="Street, Area, Landmark"
+required>{{ address.street if address else '' }}</textarea>
+
+</div>
+
+<div class="form-row">
+
+<div class="form-group">
+
+<label>City</label>
+
+<input
+type="text"
+name="city"
+value="{{ address.city if address else '' }}"
+placeholder="City"
+required>
+
+</div>
+
+<div class="form-group">
+
+<label>State</label>
+
+<input
+type="text"
+name="state"
+value="{{ address.state if address else '' }}"
+placeholder="State"
+required>
+
+</div>
+
+</div>
+
+<button class="checkout-btn" type="submit">
+
+Continue to Checkout →
+
+</button>
+
+<a href="{{ url_for('view_cart') }}" class="back-btn">
+
+← Back to Cart
+
+</a>
+
+</form>
+
+</div>
+
+</div>
+
+{% endblock %}

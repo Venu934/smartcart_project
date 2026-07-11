@@ -1,16 +1,223 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Payment Successful</title>
-</head>
-<body>
+{% extends "base.html" %}
 
-<h2 style="color:green;">Payment Successful!</h2>
+{% block content %}
 
-<p>Payment ID: {{ payment_id }}</p>
-<p>Order ID: {{ order_id }}</p>
+<style>
 
-<a href="/user/products">Continue Shopping</a>
+.success-section{
+    width:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:60px 20px;
+}
 
-</body>
-</html>
+.success-card{
+    width:100%;
+    max-width:650px;
+    background:#fff;
+    border-radius:15px;
+    box-shadow:0 10px 30px rgba(0,0,0,.15);
+    padding:40px;
+    text-align:center;
+}
+
+.success-icon{
+    width:100px;
+    height:100px;
+    background:#28a745;
+    color:white;
+    border-radius:50%;
+    margin:0 auto 25px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:55px;
+}
+
+.success-card h2{
+    color:#28a745;
+    font-size:34px;
+    margin-bottom:10px;
+}
+
+.success-card p{
+    color:#555;
+    font-size:17px;
+    margin:12px 0;
+}
+
+.order-details{
+    margin-top:30px;
+    background:#f8f9fa;
+    padding:20px;
+    border-radius:10px;
+    text-align:left;
+}
+
+.order-details p{
+    margin:12px 0;
+    font-size:16px;
+}
+
+.order-details strong{
+    color:#2c3e50;
+}
+
+.button-group{
+    margin-top:35px;
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:20px;
+}
+
+.btn{
+    display:block;
+    text-decoration:none;
+    padding:14px;
+    border-radius:8px;
+    color:white;
+    font-size:17px;
+    font-weight:bold;
+    transition:.3s;
+}
+
+.shop-btn{
+    background:#3498db;
+}
+
+.shop-btn:hover{
+    background:#2980b9;
+    transform:translateY(-3px);
+}
+
+.invoice-btn{
+    background:#27ae60;
+}
+
+.invoice-btn:hover{
+    background:#1e8449;
+    transform:translateY(-3px);
+}
+
+.message{
+    margin-top:25px;
+    color:#666;
+    line-height:28px;
+}
+
+/* Tablet */
+
+@media(max-width:768px){
+
+.success-card{
+    padding:30px;
+}
+
+.success-card h2{
+    font-size:28px;
+}
+
+.button-group{
+    grid-template-columns:1fr;
+}
+
+}
+
+/* Mobile */
+
+@media(max-width:480px){
+
+.success-section{
+    padding:20px 10px;
+}
+
+.success-card{
+    padding:20px;
+}
+
+.success-icon{
+    width:80px;
+    height:80px;
+    font-size:45px;
+}
+
+.success-card h2{
+    font-size:24px;
+}
+
+.success-card p{
+    font-size:15px;
+}
+
+.order-details p{
+    font-size:14px;
+}
+
+.btn{
+    font-size:16px;
+    padding:12px;
+}
+
+}
+
+</style>
+
+<div class="success-section">
+
+<div class="success-card">
+
+<div class="success-icon">
+✓
+</div>
+
+<h2>Payment Successful!</h2>
+
+<p>
+Thank you for shopping with <strong>SmartCart</strong>.
+</p>
+
+<p>Your payment has been processed successfully.</p>
+
+<div class="order-details">
+
+<p>
+<strong>Payment ID:</strong>
+{{ payment_id }}
+</p>
+
+<p>
+<strong>Order ID:</strong>
+{{ order_id }}
+</p>
+
+</div>
+
+<div class="message">
+
+Your order has been placed successfully.<br>
+You will receive updates regarding shipping and delivery soon.
+
+</div>
+
+<div class="button-group">
+
+<a href="/user/products" class="btn shop-btn">
+
+🛍 Continue Shopping
+
+</a>
+
+<a href="/user/download-invoice/{{ order_id }}" class="btn invoice-btn">
+
+📄 Download Invoice
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

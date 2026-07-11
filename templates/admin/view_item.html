@@ -1,21 +1,230 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Product Details</title>
-</head>
-<body>
+{% extends "base.html" %}
 
-<h2>Product Details</h2>
+{% block content %}
 
-<img src="/static/uploads/product_images/{{ product.image }}" width="200"><br><br>
+<style>
 
-<p><strong>Name:</strong> {{ product.name }}</p>
-<p><strong>Description:</strong> {{ product.description }}</p>
-<p><strong>Category:</strong> {{ product.category }}</p>
-<p><strong>Price:</strong> ₹{{ product.price }}</p>
+.details-container{
+    width:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:50px 20px;
+}
 
-<br>
-<a href="/admin/item-list">Back to List</a>
+.details-card{
+    width:100%;
+    max-width:1000px;
+    background:#ffffff;
+    border-radius:15px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.15);
+    overflow:hidden;
+    display:flex;
+    gap:40px;
+    padding:40px;
+}
 
-</body>
-</html>
+.product-image{
+    flex:1;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.product-image img{
+    width:100%;
+    max-width:350px;
+    border-radius:12px;
+    object-fit:contain;
+    transition:.3s;
+}
+
+.product-image img:hover{
+    transform:scale(1.05);
+}
+
+.product-info{
+    flex:1;
+}
+
+.product-info h2{
+    color:#2c3e50;
+    font-size:32px;
+    margin-bottom:25px;
+}
+
+.info-row{
+    margin-bottom:18px;
+    font-size:18px;
+    color:#444;
+    line-height:1.7;
+}
+
+.info-row strong{
+    color:#2c3e50;
+}
+
+.price{
+    color:#27ae60;
+    font-size:28px;
+    font-weight:bold;
+}
+
+.button-group{
+    margin-top:35px;
+    display:flex;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+.btn{
+    text-decoration:none;
+    padding:14px 22px;
+    border-radius:8px;
+    color:white;
+    font-weight:bold;
+    transition:.3s;
+    display:inline-block;
+}
+
+.back-btn{
+    background:#3498db;
+}
+
+.back-btn:hover{
+    background:#2980b9;
+    transform:translateY(-2px);
+}
+
+.edit-btn{
+    background:#27ae60;
+}
+
+.edit-btn:hover{
+    background:#1e8449;
+    transform:translateY(-2px);
+}
+
+/* Tablet */
+
+@media(max-width:768px){
+
+.details-card{
+    flex-direction:column;
+    text-align:center;
+    padding:30px;
+}
+
+.product-info h2{
+    font-size:28px;
+}
+
+.product-image img{
+    max-width:280px;
+}
+
+.button-group{
+    justify-content:center;
+}
+
+}
+
+/* Mobile */
+
+@media(max-width:480px){
+
+.details-container{
+    padding:20px 10px;
+}
+
+.details-card{
+    padding:20px;
+}
+
+.product-info h2{
+    font-size:24px;
+}
+
+.info-row{
+    font-size:16px;
+}
+
+.price{
+    font-size:24px;
+}
+
+.button-group{
+    flex-direction:column;
+}
+
+.btn{
+    width:100%;
+    text-align:center;
+}
+
+.product-image img{
+    max-width:220px;
+}
+
+}
+
+</style>
+
+<div class="details-container">
+
+    <div class="details-card">
+
+        <div class="product-image">
+
+            <img
+                src="/static/uploads/product_images/{{ product.image }}"
+                alt="{{ product.name }}"
+            >
+
+        </div>
+
+        <div class="product-info">
+
+            <h2>📦 Product Details</h2>
+
+            <div class="info-row">
+                <strong>Name:</strong>
+                {{ product.name }}
+            </div>
+
+            <div class="info-row">
+                <strong>Description:</strong><br>
+                {{ product.description }}
+            </div>
+
+            <div class="info-row">
+                <strong>Category:</strong>
+                {{ product.category }}
+            </div>
+
+            <div class="info-row">
+                <strong>Price:</strong>
+                <span class="price">₹{{ product.price }}</span>
+            </div>
+
+            <div class="button-group">
+
+                <a href="/admin/item-list"
+                   class="btn back-btn">
+                    ← Back to Product List
+                </a>
+
+                <a href="/admin/add-item"
+                   class="btn edit-btn">
+                    ➕ Add New Product
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

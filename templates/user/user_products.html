@@ -1,205 +1,346 @@
+{% extends "base.html" %}
 
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Products</title>
+{% block content %}
 
-    <style>
-        .top-buttons {
-            margin-bottom: 20px;
-        }
+<style>
 
-        .top-buttons a {
-            text-decoration: none;
-            margin-right: 10px;
-        }
+.page-container{
+    width:100%;
+    max-width:1400px;
+    margin:auto;
+    padding:30px 20px;
+}
 
-        .top-buttons button {
-            padding: 8px 15px;
-            cursor: pointer;
-        }
+/* Heading */
 
-        .product-container {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 20px;
-        }
+.page-title{
+    text-align:center;
+    font-size:35px;
+    color:#2c3e50;
+    margin-bottom:30px;
+}
 
-        .product-card {
-            width: 220px;
-            border: 1px solid #ddd;
-            padding: 15px;
-            border-radius: 10px;
-            box-shadow: 0px 2px 6px rgba(0,0,0,0.1);
-            text-align: center;
-            background-color: #fff;
-            transition: 0.3s;
-        }
+/* Top Buttons */
 
-        .product-card:hover {
-            box-shadow: 0px 4px 12px rgba(0,0,0,0.2);
-            transform: translateY(-3px);
-        }
+.top-buttons{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    margin-bottom:25px;
+    flex-wrap:wrap;
+}
 
-        .product-card img {
-            width: 140px;
-            height: 100px;
-            object-fit: contain;
-            margin-bottom: 10px;
-        }
+.top-buttons a{
+    text-decoration:none;
+}
 
-        .product-card h3 {
-            margin: 5px 0;
-            font-size: 18px;
-        }
+.top-buttons button{
+    background:#3498db;
+    color:white;
+    border:none;
+    padding:12px 25px;
+    border-radius:8px;
+    font-size:16px;
+    cursor:pointer;
+    transition:.3s;
+}
 
-        .product-card p {
-            margin: 5px 0;
-            font-size: 14px;
-            color: #555;
-        }
+.top-buttons button:hover{
+    background:#2980b9;
+}
 
-        .card-buttons {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            margin-top: 10px;
-        }
+/* Flash Message */
 
-        .card-buttons a {
-            text-decoration: none;
-        }
+.flash{
+    text-align:center;
+    color:green;
+    font-weight:bold;
+    margin-bottom:20px;
+}
 
-        .card-buttons button {
-            width: 100%;
-            padding: 8px;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            color: white;
-        }
+/* Search & Filter */
 
-        .view-btn {
-            background-color: #007bff;
-        }
+.filter-section{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+    margin-bottom:25px;
+}
 
-        .view-btn:hover {
-            background-color: #0056b3;
-        }
+.filter-section form{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+}
 
-        .cart-btn {
-            background-color: #28a745;
-        }
+.filter-section input,
+.filter-section select{
+    padding:10px;
+    border:1px solid #ccc;
+    border-radius:6px;
+    min-width:220px;
+}
 
-        .cart-btn:hover {
-            background-color: #1e7e34;
-        }
+.filter-section button{
+    padding:10px 20px;
+    background:#27ae60;
+    color:white;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+}
 
-        .buy-btn {
-            background-color: #ff9800;
-        }
+.filter-section button:hover{
+    background:#1e8449;
+}
 
-        .buy-btn:hover {
-            background-color: #e68900;
-        }
-    </style>
-</head>
+/* Products */
 
-<body>
+.product-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
 
-<h2>All Products</h2>
+.product-card{
+    background:white;
+    border-radius:12px;
+    box-shadow:0 8px 15px rgba(0,0,0,.12);
+    overflow:hidden;
+    transition:.3s;
+    text-align:center;
+    padding:20px;
+}
 
-<!-- Dashboard & Cart Buttons -->
+.product-card:hover{
+    transform:translateY(-8px);
+}
+
+.product-card img{
+    width:100%;
+    height:180px;
+    object-fit:contain;
+    margin-bottom:15px;
+}
+
+.product-card h3{
+    color:#2c3e50;
+    margin-bottom:10px;
+}
+
+.product-card p{
+    color:#555;
+    margin:5px 0;
+}
+
+.price{
+    font-size:22px;
+    color:#27ae60;
+    font-weight:bold;
+}
+
+/* Buttons */
+
+.card-buttons{
+    margin-top:18px;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+}
+
+.card-buttons a{
+    text-decoration:none;
+}
+
+.card-buttons button{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:6px;
+    color:white;
+    cursor:pointer;
+    font-size:15px;
+    transition:.3s;
+}
+
+.view-btn{
+    background:#3498db;
+}
+
+.view-btn:hover{
+    background:#2980b9;
+}
+
+.cart-btn{
+    background:#27ae60;
+}
+
+.cart-btn:hover{
+    background:#1e8449;
+}
+
+.buy-btn{
+    background:#f39c12;
+}
+
+.buy-btn:hover{
+    background:#d68910;
+}
+
+/* Tablet */
+
+@media(max-width:768px){
+
+.page-title{
+    font-size:28px;
+}
+
+.filter-section{
+    flex-direction:column;
+    align-items:center;
+}
+
+.filter-section form{
+    width:100%;
+    justify-content:center;
+}
+
+.filter-section input,
+.filter-section select{
+    width:100%;
+    max-width:350px;
+}
+
+}
+
+/* Mobile */
+
+@media(max-width:480px){
+
+.page-container{
+    padding:20px 12px;
+}
+
+.page-title{
+    font-size:24px;
+}
+
+.top-buttons button{
+    width:180px;
+}
+
+.product-card img{
+    height:150px;
+}
+
+.card-buttons button{
+    font-size:14px;
+}
+
+}
+
+</style>
+
+<div class="page-container">
+
+<h1 class="page-title">🛍 All Products</h1>
+
 <div class="top-buttons">
 
-    <a href="/user-dashboard">
+    <a href="{{ url_for('user_dashboard') }}">
         <button>🏠 Dashboard</button>
     </a>
 
-    <a href="/user/cart">
+    <a href="{{ url_for('view_cart') }}">
         <button>🛒 View Cart</button>
     </a>
 
 </div>
 
-<!-- Flash Messages -->
 {% with messages = get_flashed_messages(with_categories=true) %}
     {% for category, message in messages %}
-        <p style="color:green;">{{ message }}</p>
+        <p class="flash">{{ message }}</p>
     {% endfor %}
 {% endwith %}
 
-<!-- Search Bar -->
-<form method="GET" action="/user/products">
-    <input
-        type="text"
-        name="search"
-        placeholder="Search product..."
-        value="{{ request.args.get('search', '') }}"
-    >
+<div class="filter-section">
 
-    <button type="submit">Search</button>
-</form>
+    <form method="GET" action="/user/products">
 
-<br>
-
-<!-- Category Filter -->
-<form method="GET" action="/user/products">
-
-    <select name="category">
-        <option value="">All Categories</option>
-
-        {% for cat in categories %}
-        <option
-            value="{{ cat.category }}"
-            {% if request.args.get('category') == cat.category %}
-                selected
-            {% endif %}
+        <input
+            type="text"
+            name="search"
+            placeholder="Search Products..."
+            value="{{ request.args.get('search','') }}"
         >
-            {{ cat.category }}
-        </option>
-        {% endfor %}
 
-    </select>
+        <button type="submit">
+            Search
+        </button>
 
-    <button type="submit">Filter</button>
+    </form>
 
-</form>
+    <form method="GET" action="/user/products">
 
-<hr>
+        <select name="category">
 
-<!-- Product Cards -->
+            <option value="">All Categories</option>
+
+            {% for cat in categories %}
+
+            <option
+                value="{{ cat.category }}"
+                {% if request.args.get('category') == cat.category %}
+                    selected
+                {% endif %}
+            >
+                {{ cat.category }}
+            </option>
+
+            {% endfor %}
+
+        </select>
+
+        <button type="submit">
+            Filter
+        </button>
+
+    </form>
+
+</div>
+
 <div class="product-container">
 
 {% for product in products %}
 
 <div class="product-card">
 
-    <img src="/static/uploads/product_images/{{ product.image }}">
+    <img src="/static/uploads/product_images/{{ product.image }}" alt="{{ product.name }}">
 
     <h3>{{ product.name }}</h3>
 
     <p>{{ product.category }}</p>
 
-    <p><strong>₹{{ product.price }}</strong></p>
+    <p class="price">₹{{ product.price }}</p>
 
     <div class="card-buttons">
 
         <a href="/user/product/{{ product.product_id }}">
             <button class="view-btn">
-                View Details
+                👁 View Details
             </button>
         </a>
 
         <a href="/user/add-to-cart/{{ product.product_id }}">
             <button class="cart-btn">
-                Add to Cart 🛒
+                🛒 Add to Cart
             </button>
         </a>
 
         <a href="/user/buy-now/{{ product.product_id }}">
             <button class="buy-btn">
-                Buy Now ⚡
+                ⚡ Buy Now
             </button>
         </a>
 
@@ -211,6 +352,6 @@
 
 </div>
 
-</body>
-</html>
+</div>
 
+{% endblock %}

@@ -1,33 +1,193 @@
-```html
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Verify OTP</title>
-</head>
-<body>
+{% extends "base.html" %}
 
-<h2>User OTP Verification</h2>
+{% block content %}
 
-{% with messages = get_flashed_messages(with_categories=true) %}
-    {% for category, message in messages %}
-        <p style="color:red;">{{ message }}</p>
-    {% endfor %}
-{% endwith %}
+<style>
 
-<form method="POST" action="/verify-user-otp">
+.verify-container{
+    width:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:50px 20px;
+}
 
-    <label>Enter OTP:</label><br>
-    <input type="text" name="otp" required>
-    <br><br>
+.verify-card{
+    width:100%;
+    max-width:450px;
+    background:#fff;
+    padding:35px;
+    border-radius:12px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.15);
+}
 
-    <label>Create Password:</label><br>
-    <input type="password" name="password" required>
-    <br><br>
+.verify-card h2{
+    text-align:center;
+    color:#2c3e50;
+    margin-bottom:25px;
+}
 
-    <button type="submit">Register</button>
+.flash-message{
+    background:#f8d7da;
+    color:#721c24;
+    padding:12px;
+    margin-bottom:20px;
+    border-radius:6px;
+    border:1px solid #f5c6cb;
+    text-align:center;
+}
 
-</form>
+.form-group{
+    margin-bottom:20px;
+}
 
-</body>
-</html>
-```
+.form-group label{
+    display:block;
+    margin-bottom:8px;
+    font-weight:bold;
+    color:#333;
+}
+
+.form-group input{
+    width:100%;
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:6px;
+    font-size:16px;
+    transition:0.3s;
+    box-sizing:border-box;
+}
+
+.form-group input:focus{
+    outline:none;
+    border-color:#3498db;
+    box-shadow:0 0 5px rgba(52,152,219,0.4);
+}
+
+.btn{
+    width:100%;
+    padding:14px;
+    background:#3498db;
+    color:#fff;
+    border:none;
+    border-radius:6px;
+    font-size:18px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.btn:hover{
+    background:#2980b9;
+}
+
+.info-text{
+    text-align:center;
+    color:#666;
+    margin-bottom:20px;
+    font-size:15px;
+}
+
+/* Tablet */
+
+@media(max-width:768px){
+
+.verify-card{
+    padding:30px;
+}
+
+.verify-card h2{
+    font-size:28px;
+}
+
+.btn{
+    font-size:17px;
+}
+
+}
+
+/* Mobile */
+
+@media(max-width:480px){
+
+.verify-container{
+    padding:20px 10px;
+}
+
+.verify-card{
+    padding:20px;
+}
+
+.verify-card h2{
+    font-size:24px;
+}
+
+.form-group input{
+    padding:10px;
+    font-size:15px;
+}
+
+.btn{
+    padding:12px;
+    font-size:16px;
+}
+
+.info-text{
+    font-size:14px;
+}
+
+}
+
+</style>
+
+<div class="verify-container">
+
+    <div class="verify-card">
+
+        <h2>User OTP Verification</h2>
+
+        <p class="info-text">
+            Enter the OTP sent to your registered email and create your password.
+        </p>
+
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="flash-message">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST" action="/verify-user-otp">
+
+            <div class="form-group">
+                <label>Enter OTP</label>
+                <input
+                    type="text"
+                    name="otp"
+                    placeholder="Enter OTP"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label>Create Password</label>
+                <input
+                    type="password"
+                    name="password"
+                    placeholder="Create a strong password"
+                    required
+                >
+            </div>
+
+            <button type="submit" class="btn">
+                Register
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,101 +1,324 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Order Successful</title>
-    <style>
-        .success-container {
-            width: 60%;
-            margin: auto;
-            padding: 20px;
-            text-align: center;
-            border: 1px solid #ddd;
-            border-radius: 10px;
-            margin-top: 40px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-        }
+{% extends "base.html" %}
 
-        .success-container h2 {
-            color: green;
-        }
+{% block content %}
 
-        .order-details {
-            text-align: left;
-            margin-top: 20px;
-            line-height: 1.6;
-        }
+<style>
 
-        .items-list {
-            margin-top: 20px;
-        }
+.order-success-section{
+    width:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:50px 20px;
+}
 
-        .items-list table {
-            width: 100%;
-            border-collapse: collapse;
-        }
+.order-card{
+    width:100%;
+    max-width:900px;
+    background:#fff;
+    border-radius:15px;
+    box-shadow:0 10px 30px rgba(0,0,0,.12);
+    padding:40px;
+}
 
-        .items-list table, th, td {
-            border: 1px solid #ccc;
-        }
+.success-header{
+    text-align:center;
+    margin-bottom:30px;
+}
 
-        th, td {
-            padding: 10px;
-        }
+.success-icon{
+    width:90px;
+    height:90px;
+    background:#28a745;
+    color:white;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    margin:auto;
+    font-size:50px;
+}
 
-        .btn {
-            padding: 10px 15px;
-            background-color: #0077ff;
-            color: #fff;
-            border-radius: 5px;
-            text-decoration: none;
-            margin-right: 10px;
-        }
+.success-header h2{
+    margin-top:20px;
+    color:#28a745;
+    font-size:34px;
+}
 
-        .btn:hover {
-            background-color: #005fcc;
-        }
-    </style>
-</head>
-<body>
+.success-header p{
+    color:#666;
+    margin-top:10px;
+    font-size:17px;
+}
 
-<div class="success-container">
+.details-box{
+    background:#f8f9fa;
+    border-radius:10px;
+    padding:25px;
+    margin-bottom:30px;
+}
 
-    <h2>🎉 Your Order is Confirmed!</h2>
-    <p>Thank you for shopping with <strong>SmartCart</strong>.</p>
+.details-box h3{
+    margin-bottom:20px;
+    color:#2c3e50;
+}
 
-    <div class="order-details">
-        <p><strong>Order ID:</strong> {{ order.order_id }}</p>
-        <p><strong>Payment ID:</strong> {{ order.razorpay_payment_id }}</p>
-        <p><strong>Amount Paid:</strong> ₹{{ order.amount }}</p>
-        <p><strong>Order Date:</strong> {{ order.created_at }}</p>
-    </div>
+.detail-row{
+    display:flex;
+    justify-content:space-between;
+    padding:10px 0;
+    border-bottom:1px solid #ddd;
+}
 
-    <div class="items-list">
-        <h3>Order Summary</h3>
+.detail-row:last-child{
+    border-bottom:none;
+}
 
-        <table>
-            <tr>
-                <th>Product</th>
-                <th>Qty</th>
-                <th>Price (₹)</th>
-            </tr>
+.detail-label{
+    font-weight:bold;
+    color:#333;
+}
 
-            {% for it in items %}
-            <tr>
-                <td>{{ it.product_name }}</td>
-                <td>{{ it.quantity }}</td>
-                <td>{{ it.price }}</td>
-            </tr>
-            {% endfor %}
-        </table>
-    </div>
+.detail-value{
+    color:#555;
+}
 
-    <br>
+.table-container{
+    overflow-x:auto;
+}
 
-    <a href="/user/products" class="btn">Continue Shopping</a>
-    <a href="/user/my-orders" class="btn">View My Orders</a>
-    <a href="/user/download-invoice/{{ order.order_id }}" class="btn">Download Invoice (PDF)</a>
+.items-table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:20px;
+}
+
+.items-table th{
+    background:#3498db;
+    color:white;
+    padding:14px;
+}
+
+.items-table td{
+    padding:12px;
+    border:1px solid #ddd;
+    text-align:center;
+}
+
+.items-table tr:nth-child(even){
+    background:#f7f7f7;
+}
+
+.button-group{
+    margin-top:35px;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.btn{
+    text-decoration:none;
+    text-align:center;
+    color:white;
+    padding:14px;
+    border-radius:8px;
+    font-weight:bold;
+    transition:.3s;
+}
+
+.shop-btn{
+    background:#3498db;
+}
+
+.shop-btn:hover{
+    background:#2980b9;
+    transform:translateY(-3px);
+}
+
+.order-btn{
+    background:#f39c12;
+}
+
+.order-btn:hover{
+    background:#d68910;
+    transform:translateY(-3px);
+}
+
+.invoice-btn{
+    background:#27ae60;
+}
+
+.invoice-btn:hover{
+    background:#1e8449;
+    transform:translateY(-3px);
+}
+
+/* Tablet */
+
+@media(max-width:768px){
+
+.order-card{
+    padding:30px;
+}
+
+.success-header h2{
+    font-size:28px;
+}
+
+.button-group{
+    grid-template-columns:1fr;
+}
+
+.detail-row{
+    flex-direction:column;
+    gap:6px;
+}
+
+}
+
+/* Mobile */
+
+@media(max-width:480px){
+
+.order-success-section{
+    padding:20px 10px;
+}
+
+.order-card{
+    padding:20px;
+}
+
+.success-icon{
+    width:75px;
+    height:75px;
+    font-size:40px;
+}
+
+.success-header h2{
+    font-size:24px;
+}
+
+.success-header p{
+    font-size:15px;
+}
+
+.items-table th,
+.items-table td{
+    padding:8px;
+    font-size:14px;
+}
+
+.btn{
+    font-size:15px;
+    padding:12px;
+}
+
+}
+
+</style>
+
+<div class="order-success-section">
+
+<div class="order-card">
+
+<div class="success-header">
+
+<div class="success-icon">
+✓
+</div>
+
+<h2>Your Order is Confirmed!</h2>
+
+<p>
+Thank you for shopping with
+<strong>SmartCart</strong>.
+Your order has been placed successfully.
+</p>
 
 </div>
 
-</body>
-</html>
+<div class="details-box">
+
+<h3>Order Details</h3>
+
+<div class="detail-row">
+<span class="detail-label">Order ID</span>
+<span class="detail-value">{{ order.order_id }}</span>
+</div>
+
+<div class="detail-row">
+<span class="detail-label">Payment ID</span>
+<span class="detail-value">{{ order.razorpay_payment_id }}</span>
+</div>
+
+<div class="detail-row">
+<span class="detail-label">Amount Paid</span>
+<span class="detail-value">₹{{ order.amount }}</span>
+</div>
+
+<div class="detail-row">
+<span class="detail-label">Order Date</span>
+<span class="detail-value">{{ order.created_at }}</span>
+</div>
+
+</div>
+
+<h3 style="margin-bottom:15px;color:#2c3e50;">
+🛒 Order Summary
+</h3>
+
+<div class="table-container">
+
+<table class="items-table">
+
+<tr>
+<th>Product</th>
+<th>Quantity</th>
+<th>Price (₹)</th>
+</tr>
+
+{% for it in items %}
+
+<tr>
+
+<td>{{ it.product_name }}</td>
+
+<td>{{ it.quantity }}</td>
+
+<td>₹{{ it.price }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+<div class="button-group">
+
+<a href="/user/products" class="btn shop-btn">
+
+🛍 Continue Shopping
+
+</a>
+
+<a href="/user/my-orders" class="btn order-btn">
+
+📦 My Orders
+
+</a>
+
+<a href="/user/download-invoice/{{ order.order_id }}" class="btn invoice-btn">
+
+📄 Download Invoice
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

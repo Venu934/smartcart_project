@@ -1,167 +1,416 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Products List</title>
+{% extends "base.html" %}
 
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 20px;
-        }
+{% block content %}
 
-        table {
-            border-collapse: collapse;
-            width: 100%;
-        }
+<style>
 
-        th, td {
-            border: 1px solid #ddd;
-            padding: 10px;
-            text-align: center;
-        }
+.products-container{
+    width:95%;
+    max-width:1400px;
+    margin:40px auto;
+}
 
-        th {
-            background-color: #f2f2f2;
-        }
+/* Heading */
 
-        img {
-            border-radius: 5px;
-        }
+.page-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:15px;
+    margin-bottom:30px;
+}
 
-        .btn {
-            padding: 8px 12px;
-            text-decoration: none;
-            border: 1px solid black;
-            margin-right: 10px;
-            color: black;
-        }
+.page-header h2{
+    color:#2c3e50;
+    font-size:32px;
+}
 
-        .success {
-            color: green;
-        }
-    </style>
-</head>
+/* Flash Messages */
 
-<body>
+.flash{
+    background:#d4edda;
+    color:#155724;
+    padding:12px;
+    border-radius:8px;
+    margin-bottom:20px;
+}
 
-<h2>Product List</h2>
+/* Buttons */
 
-<!-- Flash Messages -->
-{% with messages = get_flashed_messages(with_categories=true) %}
-    {% for category, message in messages %}
-        <p class="success">{{ message }}</p>
-    {% endfor %}
-{% endwith %}
+.button-group{
+    display:flex;
+    gap:15px;
+    flex-wrap:wrap;
+}
 
-<!-- Navigation Buttons -->
-<a class="btn" href="/admin-dashboard">
-    ← Back to Dashboard
-</a>
+.btn{
+    text-decoration:none;
+    padding:12px 20px;
+    border-radius:8px;
+    color:white;
+    font-weight:bold;
+    transition:.3s;
+}
 
-<a class="btn" href="/admin/add-item">
-    + Add New Product
-</a>
+.dashboard-btn{
+    background:#3498db;
+}
 
-<br><br>
+.dashboard-btn:hover{
+    background:#2980b9;
+}
 
-<!-- Search Form -->
-<form method="GET" action="/admin/item-list">
+.add-btn{
+    background:#27ae60;
+}
 
-    <input
-        type="text"
-        name="search"
-        placeholder="Search product..."
-        value="{{ request.args.get('search', '') }}"
-    >
+.add-btn:hover{
+    background:#1e8449;
+}
 
-    <button type="submit">
-        Search
-    </button>
+/* Search */
 
-</form>
+.filter-box{
+    display:flex;
+    gap:15px;
+    flex-wrap:wrap;
+    margin-bottom:30px;
+}
 
-<br>
+.filter-box form{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+}
 
-<!-- Category Filter -->
-<form method="GET" action="/admin/item-list">
+.filter-box input,
+.filter-box select{
+    padding:10px;
+    border:1px solid #ccc;
+    border-radius:6px;
+    min-width:220px;
+}
 
-    <select name="category">
+.filter-box button{
+    padding:10px 18px;
+    background:#2c3e50;
+    color:white;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+}
 
-        <option value="">
-            All Categories
-        </option>
+.filter-box button:hover{
+    background:#1b2838;
+}
 
-        {% for cat in categories %}
-        <option
-            value="{{ cat.category }}"
-            {% if request.args.get('category') == cat.category %}
-                selected
-            {% endif %}
-        >
-            {{ cat.category }}
-        </option>
+/* Table */
+
+.table-wrapper{
+    overflow-x:auto;
+    background:white;
+    border-radius:12px;
+    box-shadow:0 5px 15px rgba(0,0,0,.12);
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th{
+    background:#2c3e50;
+    color:white;
+}
+
+th,
+td{
+    padding:15px;
+    text-align:center;
+    border-bottom:1px solid #eee;
+}
+
+tr:hover{
+    background:#f8f9fa;
+}
+
+img{
+    width:70px;
+    height:70px;
+    object-fit:contain;
+    border-radius:8px;
+}
+
+/* Action Buttons */
+
+.action-btn{
+    text-decoration:none;
+    color:white;
+    padding:8px 15px;
+    border-radius:6px;
+    font-size:14px;
+    display:inline-block;
+}
+
+.view-btn{
+    background:#3498db;
+}
+
+.view-btn:hover{
+    background:#2980b9;
+}
+
+/* Update Button */
+
+.update-btn{
+    background:#f39c12;
+}
+
+.update-btn:hover{
+    background:#d68910;
+}
+
+.delete-btn{
+    background:#e74c3c;
+}
+
+.delete-btn:hover{
+    background:#c0392b;
+}
+
+/* Tablet */
+
+@media(max-width:768px){
+
+.page-header{
+    flex-direction:column;
+    align-items:flex-start;
+}
+
+.button-group{
+    width:100%;
+}
+
+.btn{
+    flex:1;
+    text-align:center;
+}
+
+.filter-box{
+    flex-direction:column;
+}
+
+.filter-box form{
+    width:100%;
+}
+
+.filter-box input,
+.filter-box select{
+    width:100%;
+}
+
+}
+
+/* Mobile */
+
+@media(max-width:480px){
+
+.products-container{
+    width:98%;
+}
+
+.page-header h2{
+    font-size:25px;
+}
+
+th,
+td{
+    padding:10px;
+    font-size:13px;
+}
+
+img{
+    width:55px;
+    height:55px;
+}
+
+.action-btn{
+    padding:6px 10px;
+    font-size:12px;
+}
+
+}
+
+</style>
+
+<div class="products-container">
+
+    <div class="page-header">
+
+        <h2>📦 Product List</h2>
+
+        <div class="button-group">
+
+            <a href="/admin-dashboard" class="btn dashboard-btn">
+                ← Dashboard
+            </a>
+
+            <a href="/admin/add-item" class="btn add-btn">
+                + Add Product
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="flash">
+                {{ message }}
+            </div>
         {% endfor %}
+    {% endwith %}
 
-    </select>
+    <div class="filter-box">
 
-    <button type="submit">
-        Filter
-    </button>
+        <!-- Search -->
 
-</form>
+        <form method="GET" action="/admin/item-list">
 
-<br><br>
-
-<table>
-
-    <tr>
-        <th>ID</th>
-        <th>Image</th>
-        <th>Name</th>
-        <th>Category</th>
-        <th>Price</th>
-        <th>View</th>
-        <th>Delete</th>
-    </tr>
-
-    {% for product in products %}
-    <tr>
-
-        <td>{{ product.product_id }}</td>
-
-        <td>
-            <img
-                src="{{ url_for('static', filename='uploads/product_images/' + product.image) }}"
-                width="70"
-                height="70"
+            <input
+                type="text"
+                name="search"
+                placeholder="Search Product..."
+                value="{{ request.args.get('search','') }}"
             >
-        </td>
 
-        <td>{{ product.name }}</td>
+            <button type="submit">
+                Search
+            </button>
 
-        <td>{{ product.category }}</td>
+        </form>
 
-        <td>₹{{ product.price }}</td>
+        <!-- Category Filter -->
 
-        <td>
-            <a href="/admin/view-item/{{ product.product_id }}">
-                View
-            </a>
-        </td>
+        <form method="GET" action="/admin/item-list">
 
-        <td>
-            <a
-                href="/admin/delete-item/{{ product.product_id }}"
-                onclick="return confirm('Are you sure you want to delete this product?')"
-            >
-                Delete
-            </a>
-        </td>
+            <select name="category">
 
-    </tr>
-    {% endfor %}
+                <option value="">All Categories</option>
 
-</table>
+                {% for cat in categories %}
 
-</body>
-</html>
+                <option
+                    value="{{ cat.category }}"
+                    {% if request.args.get('category') == cat.category %}
+                    selected
+                    {% endif %}
+                >
+                    {{ cat.category }}
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+            <button type="submit">
+                Filter
+            </button>
+
+        </form>
+
+    </div>
+
+    <div class="table-wrapper">
+
+        <table>
+
+            <thead>
+
+            <tr>
+
+                <th>ID</th>
+                <th>Image</th>
+                <th>Name</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>View</th>
+                <th>Update</th>
+                <th>Delete</th>
+
+            </tr>
+
+            </thead>
+
+            <tbody>
+
+            {% for product in products %}
+
+            <tr>
+
+                <td>{{ product.product_id }}</td>
+
+                <td>
+
+                    <img
+                        src="{{ url_for('static', filename='uploads/product_images/' + product.image) }}"
+                        alt="{{ product.name }}"
+                    >
+
+                </td>
+
+                <td>{{ product.name }}</td>
+
+                <td>{{ product.category }}</td>
+
+                <td><strong>₹{{ product.price }}</strong></td>
+
+                <td>
+
+    <a
+        href="/admin/view-item/{{ product.product_id }}"
+        class="action-btn view-btn"
+    >
+        👁 View
+    </a>
+
+</td>
+
+<td>
+
+    <a
+        href="{{ url_for('update_item_page', item_id=product.product_id) }}"
+        class="action-btn update-btn"
+    >
+        ✏ Update
+    </a>
+
+</td>
+
+<td>
+
+    <a
+        href="/admin/delete-item/{{ product.product_id }}"
+        class="action-btn delete-btn"
+        onclick="return confirm('Are you sure you want to delete this product?')"
+    >
+        🗑 Delete
+    </a>
+
+</td>
+
+            </tr>
+
+            {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

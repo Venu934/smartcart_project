@@ -1,44 +1,257 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Update Product</title>
-</head>
-<body>
+{% extends "base.html" %}
 
-<h2>Update Product</h2>
+{% block content %}
+
+<style>
+
+.update-product-container{
+    width:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:50px 20px;
+}
+
+.update-product-card{
+    width:100%;
+    max-width:700px;
+    background:#fff;
+    border-radius:15px;
+    padding:40px;
+    box-shadow:0 8px 20px rgba(0,0,0,.15);
+}
+
+.update-product-card h2{
+    text-align:center;
+    color:#2c3e50;
+    margin-bottom:30px;
+}
+
+.flash{
+    background:#d4edda;
+    color:#155724;
+    padding:12px;
+    border-radius:8px;
+    margin-bottom:20px;
+    text-align:center;
+}
+
+.form-group{
+    margin-bottom:20px;
+}
+
+label{
+    display:block;
+    font-weight:bold;
+    margin-bottom:8px;
+    color:#333;
+}
+
+input,
+textarea{
+    width:100%;
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:8px;
+    font-size:16px;
+    box-sizing:border-box;
+    outline:none;
+    transition:.3s;
+}
+
+input:focus,
+textarea:focus{
+    border-color:#3498db;
+    box-shadow:0 0 8px rgba(52,152,219,.3);
+}
+
+textarea{
+    resize:vertical;
+    min-height:120px;
+}
+
+.old-image{
+    text-align:center;
+    margin:20px 0;
+}
+
+.old-image img{
+    width:180px;
+    height:180px;
+    object-fit:contain;
+    border:1px solid #ddd;
+    border-radius:10px;
+    padding:10px;
+    background:#fafafa;
+}
+
+.button-group{
+    display:flex;
+    gap:15px;
+    margin-top:30px;
+}
+
+.btn{
+    flex:1;
+    padding:14px;
+    border:none;
+    border-radius:8px;
+    color:#fff;
+    font-size:17px;
+    font-weight:bold;
+    text-decoration:none;
+    cursor:pointer;
+    transition:.3s;
+    text-align:center;
+}
+
+.update-btn{
+    background:#27ae60;
+}
+
+.update-btn:hover{
+    background:#1e8449;
+}
+
+.back-btn{
+    background:#3498db;
+}
+
+.back-btn:hover{
+    background:#2980b9;
+}
+
+@media(max-width:768px){
+
+.update-product-card{
+    padding:30px;
+}
+
+.button-group{
+    flex-direction:column;
+}
+
+}
+
+@media(max-width:480px){
+
+.update-product-container{
+    padding:20px 10px;
+}
+
+.update-product-card{
+    padding:20px;
+}
+
+.update-product-card h2{
+    font-size:24px;
+}
+
+input,
+textarea{
+    font-size:15px;
+    padding:10px;
+}
+
+.btn{
+    font-size:15px;
+    padding:12px;
+}
+
+.old-image img{
+    width:140px;
+    height:140px;
+}
+
+}
+
+</style>
+
+<div class="update-product-container">
+
+<div class="update-product-card">
+
+<h2>✏ Update Product</h2>
 
 <!-- Flash Messages -->
 {% with messages = get_flashed_messages(with_categories=true) %}
-  {% for category, message in messages %}
-    <p style="color:green;">{{ message }}</p>
-  {% endfor %}
+    {% for category, message in messages %}
+        <div class="flash">
+            {{ message }}
+        </div>
+    {% endfor %}
 {% endwith %}
 
-<form method="POST" action="/admin/update-item/{{ product.product_id }}" enctype="multipart/form-data">
+<form method="POST"
+      action="{{ url_for('update_item', item_id=product.product_id) }}"
+      enctype="multipart/form-data">
 
-    <label>Product Name:</label><br>
-    <input type="text" name="name" value="{{ product.name }}" required><br><br>
+    <div class="form-group">
+        <label>Product Name</label>
+        <input
+            type="text"
+            name="name"
+            value="{{ product.name }}"
+            required>
+    </div>
 
-    <label>Description:</label><br>
-    <textarea name="description" required>{{ product.description }}</textarea><br><br>
+    <div class="form-group">
+        <label>Description</label>
+        <textarea
+            name="description"
+            required>{{ product.description }}</textarea>
+    </div>
 
-    <label>Category:</label><br>
-    <input type="text" name="category" value="{{ product.category }}" required><br><br>
+    <div class="form-group">
+        <label>Category</label>
+        <input
+            type="text"
+            name="category"
+            value="{{ product.category }}"
+            required>
+    </div>
 
-    <label>Price:</label><br>
-    <input type="number" step="0.01" name="price" value="{{ product.price }}" required><br><br>
+    <div class="form-group">
+        <label>Price (₹)</label>
+        <input
+            type="number"
+            step="0.01"
+            name="price"
+            value="{{ product.price }}"
+            required>
+    </div>
 
-    <label>Old Image:</label><br>
-    <img src="/static/uploads/product_images/{{ product.image }}" width="120"><br><br>
+    <div class="old-image">
+        <label>Current Product Image</label><br><br>
 
-    <label>Choose New Image (Optional):</label><br>
-    <input type="file" name="image" accept="image/*"><br><br>
+        <img src="{{ url_for('static',
+        filename='uploads/product_images/' + product.image) }}">
+    </div>
 
-    <button type="submit">Update Product</button>
+    <div class="form-group">
+        <label>Select New Image (Optional)</label>
+        <input
+            type="file"
+            name="image"
+            accept="image/*">
+    </div>
+
+    <div class="button-group">
+
+        <button type="submit" class="btn update-btn">
+            💾 Update Product
+        </button>
+
+        <a href="{{ url_for('item_list') }}" class="btn back-btn">
+            ← Back to Products
+        </a>
+
+    </div>
+
 </form>
 
-<br>
-<a href="/admin/item-list">Back to Product List</a>
+</div>
 
-</body>
-</html>
+</div>
+
+{% endblock %}

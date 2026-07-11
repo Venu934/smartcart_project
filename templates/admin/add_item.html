@@ -1,38 +1,169 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Add Product</title>
-</head>
-<body>
+{% extends "base.html" %}
 
-<h2>Add New Product</h2>
+{% block content %}
 
-<!-- Flash Messages -->
+<style>
+
+.products-container{
+    width:100%;
+    padding:40px 20px;
+}
+
+.products-card{
+    max-width:700px;
+    margin:auto;
+    background:#fff;
+    padding:35px;
+    border-radius:15px;
+    box-shadow:0 8px 20px rgba(0,0,0,.12);
+}
+
+.products-card h2{
+    text-align:center;
+    color:#2c3e50;
+    margin-bottom:25px;
+}
+
+.flash{
+    background:#d4edda;
+    color:#155724;
+    padding:12px;
+    border-radius:8px;
+    margin-bottom:20px;
+    text-align:center;
+}
+
+label{
+    display:block;
+    margin-top:15px;
+    margin-bottom:8px;
+    font-weight:bold;
+    color:#2c3e50;
+}
+
+input,
+textarea{
+    width:100%;
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:8px;
+    font-size:16px;
+}
+
+textarea{
+    resize:vertical;
+}
+
+button{
+    width:100%;
+    margin-top:25px;
+    padding:14px;
+    border:none;
+    background:#27ae60;
+    color:white;
+    font-size:18px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#1e8449;
+}
+
+.back-btn{
+    display:inline-block;
+    margin-top:20px;
+    text-decoration:none;
+    color:white;
+    background:#3498db;
+    padding:12px 20px;
+    border-radius:8px;
+}
+
+.back-btn:hover{
+    background:#2980b9;
+}
+
+@media(max-width:768px){
+
+.products-card{
+    padding:25px;
+}
+
+}
+
+</style>
+
+<div class="products-container">
+
+<div class="products-card">
+
+<h2>➕ Add New Product</h2>
+
 {% with messages = get_flashed_messages(with_categories=true) %}
-  {% for category, message in messages %}
-    <p style="color:green;">{{ message }}</p>
-  {% endfor %}
+{% for category,message in messages %}
+
+<div class="flash">
+{{ message }}
+</div>
+
+{% endfor %}
 {% endwith %}
 
-<form method="POST" action="/admin/add-item" enctype="multipart/form-data">
+<form
+method="POST"
+action="{{ url_for('add_item') }}"
+enctype="multipart/form-data">
 
-    <label>Product Name:</label><br>
-    <input type="text" name="name" required><br><br>
+<label>Product Name</label>
 
-    <label>Description:</label><br>
-    <textarea name="description" required></textarea><br><br>
+<input
+type="text"
+name="name"
+required>
 
-    <label>Category:</label><br>
-    <input type="text" name="category" required><br><br>
+<label>Description</label>
 
-    <label>Price:</label><br>
-    <input type="number" step="0.01" name="price" required><br><br>
+<textarea
+name="description"
+rows="5"
+required></textarea>
 
-    <label>Product Image:</label><br>
-    <input type="file" name="image" accept="image/*" required><br><br>
+<label>Category</label>
 
-    <button type="submit">Add Product</button>
+<input
+type="text"
+name="category"
+required>
+
+<label>Price</label>
+
+<input
+type="number"
+step="0.01"
+name="price"
+required>
+
+<label>Product Image</label>
+
+<input
+type="file"
+name="image"
+accept="image/*"
+required>
+
+<button type="submit">
+Add Product
+</button>
+
 </form>
 
-</body>
-</html>
+<a href="/admin/item-list" class="back-btn">
+⬅ Back to Products
+</a>
+
+</div>
+
+</div>
+
+{% endblock %}
